@@ -1,0 +1,300 @@
+name: Robot vacuum
+products:
+  - id: bfc65bff8dd815a409bapz
+    manufacturer: Airrobo
+    model: T20+ / GT21
+
+entities:
+  # ─── Vacuum entity (main control) ───────────────────────────────────────────
+  - entity: vacuum
+    dps:
+      # Start / Stop
+      - id: power_go
+        type: boolean
+        name: activate
+        optional: true
+      # Pause
+      - id: pause
+        type: boolean
+        name: pause
+        optional: true
+      # Return to base
+      - id: switch_charge
+        type: boolean
+        name: return_to_base
+        optional: true
+      # Cleaning mode
+      - id: mode
+        type: string
+        name: command
+        mapping:
+          - dps_val: smart
+            value: auto
+          - dps_val: zone
+            value: zone
+          - dps_val: pose
+            value: pose
+          - dps_val: part
+            value: clean_spot
+      # Fan speed / suction power
+      - id: suction
+        type: string
+        name: fan_speed
+        mapping:
+          - dps_val: gentle
+            value: Silent
+          - dps_val: normal
+            value: Normal
+          - dps_val: strong
+            value: Strong
+      # Locate / seek
+      - id: seek
+        type: boolean
+        name: locate
+        optional: true
+      # Direction control (manual drive)
+      - id: direction_control
+        type: string
+        name: direction_control
+        mapping:
+          - dps_val: forward
+            value: forward
+          - dps_val: backward
+            value: backward
+          - dps_val: turn_left
+            value: left
+          - dps_val: turn_right
+            value: right
+          - dps_val: stop
+            value: stop
+
+  # ─── Sensors ─────────────────────────────────────────────────────────────────
+  - entity: sensor
+    class: battery
+    dps:
+      - id: battery_percentage
+        type: integer
+        name: sensor
+        unit: "%"
+        class: measurement
+
+  - entity: sensor
+    name: Clean area
+    category: diagnostic
+    icon: "mdi:floor-plan"
+    dps:
+      - id: clean_area
+        type: integer
+        name: sensor
+        unit: "m²"
+        class: measurement
+
+  - entity: sensor
+    name: Clean time
+    category: diagnostic
+    icon: "mdi:timer-outline"
+    dps:
+      - id: clean_time
+        type: integer
+        name: sensor
+        unit: "min"
+        class: measurement
+
+  - entity: sensor
+    name: Edge brush life
+    category: diagnostic
+    icon: "mdi:arrow-expand-all"
+    dps:
+      - id: edge_brush_life
+        type: integer
+        name: sensor
+        unit: "%"
+        class: measurement
+
+  - entity: sensor
+    name: Roll brush life
+    category: diagnostic
+    icon: "mdi:tire"
+    dps:
+      - id: roll_brush_life
+        type: integer
+        name: sensor
+        unit: "%"
+        class: measurement
+
+  - entity: sensor
+    name: Filter life
+    category: diagnostic
+    icon: "mdi:air-filter"
+    dps:
+      - id: filter_life
+        type: integer
+        name: sensor
+        unit: "%"
+        class: measurement
+
+  - entity: sensor
+    name: Duster cloth life
+    category: diagnostic
+    icon: "mdi:spray-bottle"
+    dps:
+      - id: duster_cloth_life
+        type: integer
+        name: sensor
+        unit: "%"
+        class: measurement
+
+  # ─── Reset buttons ────────────────────────────────────────────────────────────
+  - entity: button
+    name: Reset edge brush
+    class: restart
+    category: config
+    dps:
+      - id: reset_edge_brush
+        type: boolean
+        name: button
+        optional: true
+
+  - entity: button
+    name: Reset roll brush
+    class: restart
+    category: config
+    dps:
+      - id: reset_roll_brush
+        type: boolean
+        name: button
+        optional: true
+
+  - entity: button
+    name: Reset filter
+    class: restart
+    category: config
+    dps:
+      - id: reset_filter
+        type: boolean
+        name: button
+        optional: true
+
+  - entity: button
+    name: Reset duster cloth
+    class: restart
+    category: config
+    dps:
+      - id: reset_duster_cloth
+        type: boolean
+        name: button
+        optional: true
+
+  - entity: button
+    name: Reset map
+    class: restart
+    category: config
+    dps:
+      - id: reset_map
+        type: boolean
+        name: button
+        optional: true
+
+  # ─── Configuration ────────────────────────────────────────────────────────────
+  - entity: number
+    name: Volume
+    category: config
+    icon: "mdi:volume-high"
+    dps:
+      - id: volume_set
+        type: integer
+        name: value
+        unit: "%"
+        range:
+          min: 0
+          max: 100
+
+  - entity: switch
+    name: Do not disturb
+    category: config
+    icon: "mdi:sleep"
+    dps:
+      - id: switch_disturb
+        type: boolean
+        name: switch
+
+  - entity: switch
+    name: Break clean (continue after charge)
+    category: config
+    icon: "mdi:battery-charging"
+    dps:
+      - id: break_clean
+        type: boolean
+        name: switch
+
+  - entity: switch
+    name: Auto empty station
+    category: config
+    icon: "mdi:robot-vacuum"
+    dps:
+      - id: dust_collection_switch
+        type: boolean
+        name: switch
+
+  - entity: number
+    name: Auto empty frequency
+    category: config
+    icon: "mdi:counter"
+    dps:
+      - id: dust_collection_num
+        type: integer
+        name: value
+        range:
+          min: 0
+          max: 4
+
+  - entity: switch
+    name: Customize mode
+    category: config
+    icon: "mdi:tune"
+    dps:
+      - id: customize_mode_switch
+        type: boolean
+        name: switch
+
+  - entity: select
+    name: Water level
+    category: config
+    icon: "mdi:water"
+    dps:
+      - id: cistern
+        type: string
+        name: option
+        mapping:
+          - dps_val: low
+            value: Low
+          - dps_val: middle
+            value: Medium
+          - dps_val: high
+            value: High
+
+  - entity: select
+    name: Language
+    category: config
+    icon: "mdi:translate"
+    dps:
+      - id: language
+        type: string
+        name: option
+        mapping:
+          - dps_val: chinese_simplified
+            value: Chinese (Simplified)
+          - dps_val: english
+            value: English
+          - dps_val: german
+            value: German
+          - dps_val: french
+            value: French
+          - dps_val: russian
+            value: Russian
+          - dps_val: spanish
+            value: Spanish
+          - dps_val: japanese
+            value: Japanese
+          - dps_val: italian
+            value: Italian
