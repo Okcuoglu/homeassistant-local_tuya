@@ -1,0 +1,1 @@
+# homeassistant-local_tuya
